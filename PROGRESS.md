@@ -1,19 +1,19 @@
 # PROGRESS · chat-21-unmet-needs-wall（时间均为上海时间）
 
-## 已完成（中断前）
-- [x] 读对话 21、复算对话数字（seed.js / core.js / audit）
-- [x] 20 个仓库核验（缓存 _c2122_repoinfo.json）与评分
-- [x] Top3 试跑：datasette+sqlite-utils（t1）、doccano（t2）、jieba（t4），全部实测通过
-- [x] AI 图 2 张（hero、buds），已嵌入 assets/img-data.js，未重新生成
-- [x] 工具、样式、10 节内容、report.md 渲染
-- [x] 测试：core 22/22，UI 36/36（本地 http://127.0.0.1:8941/）
-- [x] 5 轮去 AI 味 → iterations/ROUND_LOG.md
-- [x] README、LICENSE、.nojekyll
-- [ ] 建仓库：16:3x 调 createRepository 返回 GitHub secondary rate limit（提示 47m43s 后重试），是否已创建未知
+## 2026-12-18 改版
+- [x] 读首版全部源码、内容与测试；用无头 Chrome 截图对照 appleslides.com 与线上旧版
+- [x] `gh api` 核实 130 个仓库（20 个评分仓库 + 24 个延伸项目 + 50 个设计系统 + 候选），写入 `data/github-snapshot.json`
+- [x] 读规范源码：Apple HIG（typography / motion）、apple.com 导航样式表实测、Ant Design / Carbon / Fluent 2 / Primer / Tailwind / shadcn / Radix / Open Props
+- [x] 访问 24 条全球资料链接（2 条 DOI 出版社页拦截脚本，浏览器可开）
+- [x] 重写 `styles.css`（Keynote 黑场令牌）、`build.mjs`（Node 生成器）、`app.js`、`tests/ui.mjs`（50 项）
+- [x] 逐屏截图修掉 10 个视觉/交互问题，记入 `iterations/ROUND_LOG.md` 第 6–15 轮
+- [x] 删除旧生成器 `_content.py` / `_template.html` / `_tool.html`、`assets/img-data.js`、`media/`
+- [x] 测试：core 22/22，UI 50/50（本地），axe WCAG A/AA 0 违规，390px 溢出 0
+- [ ] 推送 main、gh-pages 并验证线上
 
-## 断点续做
-- 17:05 现状检查：本地文件齐全；线上 HEAD 404；无本执行者遗留锁文件或持锁进程
-- 17:27 确认两仓库此前都不存在（搜索返回不存在）；建 chat-21-unmet-needs-wall 成功
-- 17:27 main 推送首版 2d4a05a（52 个文件）
-- 17:27 建 gh-pages 分支（来自 main 2d4a05a）
-- 17:31 线上 UI 测试与 HEAD 全部通过，写入 trials/VERIFY.md 并重新渲染
+## 首版（2026-12-17，保留存档）
+- [x] 读对话 21、复算数字；20 个仓库核验与评分
+- [x] Top3 试跑：datasette+sqlite-utils（t1）、doccano（t2）、jieba（t4）
+- [x] 首版页面与 5 轮去 AI 味（见 `iterations/ROUND_LOG.md` 第 1–5 轮）
+- [x] 测试：core 22/22，UI 36/36（本地与线上）
+- [x] main 与 gh-pages 首版部署：2d4a05a、9af2c43
