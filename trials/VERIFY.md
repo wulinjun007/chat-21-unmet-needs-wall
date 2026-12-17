@@ -8,7 +8,7 @@
 |---|---|
 | 核心计算 `node tests/core.test.js` | 22/22 通过 |
 | 界面 `NODE_PATH=/tmp/pw/node_modules node tests/ui.mjs`（本地 127.0.0.1） | 50/50 通过 |
-| 界面（线上 GitHub Pages） | 部署后补测 |
+| 界面（线上 GitHub Pages，`https://wulinjun007.github.io/chat-21-unmet-needs-wall/`） | 50/50 通过 |
 
 界面测试覆盖：首屏阈值图 6 行（4 行过线、2 行「判断不了」）、4 个统计数字、10 个正文章节 + 一眼看完、仓库列表 20 个（Top3 高亮、星标与提交日期来自快照）、延伸项目 ≥20 全部标未试跑、全球资料 ≥20 条均为 https、需求墙 22 张、六类便签底色 6 种、类别 / 跨品牌筛选（耐用性 5 张、跨品牌 F3/D1/C1）、便签高度随内容且不倾斜、矩阵格联动（点「功能缺失 × 车机」留 F3/F4，再点还原）、迷你便签跳转、贴自己的卡（自动归类、手机号拦截、刷新保留、撕掉）、清除筛选、需求墙 CSV、对话原句归类（耐用性跨 7 家、价格 0 家）、评论 CSV、样本量 369 / 637、Wilson 判定（支持 / 不支持 / 命中数超限报错）、机会打分排序与保留、得分格样式、对话自检 8 条、标签键盘切换、axe WCAG A/AA 0 违规、390px 无横向溢出、手机先显示 6 张 + 展开、无脚本报错。
 
@@ -39,11 +39,25 @@
 
 ## 线上 HEAD 检查
 
-（部署后补测）
+| 路径 | 状态 |
+|---|---|
+| / | 200 |
+| /report.md | 200 |
+| /app.js | 200 |
+| /styles.css | 200 |
+| /build.mjs | 200 |
+| /lib/core.js | 200 |
+| /data/seed.js | 200 |
+| /data/content.mjs | 200 |
+| /data/github-snapshot.json | 200 |
+| /data/repos-ranked.json | 200 |
+| /trials/VERIFY.md | 200 |
+| /iterations/ROUND_LOG.md | 200 |
+| /.nojekyll | 200 |
 
 ## 部署说明
 
 - 仓库：https://github.com/wulinjun007/chat-21-unmet-needs-wall
 - 分支：main 与 gh-pages 同内容；GitHub Pages 只从 gh-pages 根目录托管，根目录有 .nojekyll
-- 首次部署提交：2d4a05a（main 与 gh-pages 同一提交）；9af2c43 首版验证；本次改版提交见 gh-pages
+- 首次部署提交：2d4a05a（main 与 gh-pages 同一提交）；9af2c43 / 9290633 首版验证；本次改版 a487a82（main 与 gh-pages 同一提交），随后一次提交只更新本验证页
 - 对话里的百分比、品牌点名、93 个来源都没有独立核验；关键词词典、跨品牌阈值、机会打分默认值均为建议值

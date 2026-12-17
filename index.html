@@ -476,7 +476,7 @@ bash trials/t2_doccano.sh</code></pre>
     <h3 class="h3">验证</h3>
 <p class="prose-p">验证时间：2026-12-18（上海时间）</p>
 <h3 class="h3">自动化测试</h3>
-<div class="tbl compact"><table><thead><tr><th>测试</th><th>结果</th></tr></thead><tbody><tr><td>核心计算 <code>node tests/core.test.js</code></td><td>22/22 通过</td></tr><tr><td>界面 <code>NODE_PATH=/tmp/pw/node_modules node tests/ui.mjs</code>（本地 127.0.0.1）</td><td>50/50 通过</td></tr><tr><td>界面（线上 GitHub Pages）</td><td>部署后补测</td></tr></tbody></table></div>
+<div class="tbl compact"><table><thead><tr><th>测试</th><th>结果</th></tr></thead><tbody><tr><td>核心计算 <code>node tests/core.test.js</code></td><td>22/22 通过</td></tr><tr><td>界面 <code>NODE_PATH=/tmp/pw/node_modules node tests/ui.mjs</code>（本地 127.0.0.1）</td><td>50/50 通过</td></tr><tr><td>界面（线上 GitHub Pages，<code>https://wulinjun007.github.io/chat-21-unmet-needs-wall/</code>）</td><td>50/50 通过</td></tr></tbody></table></div>
 <p class="prose-p">界面测试覆盖：首屏阈值图 6 行（4 行过线、2 行「判断不了」）、4 个统计数字、10 个正文章节 + 一眼看完、仓库列表 20 个（Top3 高亮、星标与提交日期来自快照）、延伸项目 ≥20 全部标未试跑、全球资料 ≥20 条均为 https、需求墙 22 张、六类便签底色 6 种、类别 / 跨品牌筛选（耐用性 5 张、跨品牌 F3/D1/C1）、便签高度随内容且不倾斜、矩阵格联动（点「功能缺失 × 车机」留 F3/F4，再点还原）、迷你便签跳转、贴自己的卡（自动归类、手机号拦截、刷新保留、撕掉）、清除筛选、需求墙 CSV、对话原句归类（耐用性跨 7 家、价格 0 家）、评论 CSV、样本量 369 / 637、Wilson 判定（支持 / 不支持 / 命中数超限报错）、机会打分排序与保留、得分格样式、对话自检 8 条、标签键盘切换、axe WCAG A/AA 0 违规、390px 无横向溢出、手机先显示 6 张 + 展开、无脚本报错。</p>
 <h3 class="h3">数据与链接核实</h3>
 <div class="tbl compact"><table><thead><tr><th>项目</th><th>结果</th></tr></thead><tbody><tr><td>GitHub API 快照（2026-12-17，UTC）</td><td>130 个仓库：星标、许可、默认分支最新提交</td></tr><tr><td>评分仓库 20 个</td><td>星标与最新提交全部按 API 更新；分数沿用首版（本站判断）</td></tr><tr><td>延伸项目 24 个</td><td>只核实仓库信息，均未试跑，页面逐张标注</td></tr><tr><td>设计系统 Top 50</td><td>按口径名单核实，第 50 名 5,410 星；紧随其后 3 个未列入</td></tr><tr><td>全球资料 24 条</td><td>2026-12-17 逐条访问：22 条 HTTP 200，2 条 DOI 解析正常但出版社页拦截脚本（已在页面注明）</td></tr></tbody></table></div>
@@ -485,9 +485,9 @@ bash trials/t2_doccano.sh</code></pre>
 <h3 class="h3">Top 3 试跑（首版实测，沿用）</h3>
 <div class="tbl compact"><table><thead><tr><th>仓库</th><th>结果</th><th>证据</th></tr></thead><tbody><tr><td>simonw/datasette</td><td>实测通过</td><td>trials/t1_result.json：0.65.7，22 行；分面 功能缺失 5、耐用性 5、其余各 3；品类 耳机 5、车机 5、全品类 5、智能家居 4、闲鱼二手 2、小家电 1</td></tr><tr><td>doccano/doccano</td><td>实测通过（只到服务启动）</td><td>trials/t2_result.json：1.8.6，首页 200，未登录 /v1/projects 403；标注流程未实测</td></tr><tr><td>simonw/sqlite-utils</td><td>实测通过</td><td>trials/t1_result.json：4.4，FTS 搜「Matter」命中 C1，搜「菜单」0 条；配 jieba（trials/t4_result.json）后命中 F4、O2</td></tr></tbody></table></div>
 <h3 class="h3">线上 HEAD 检查</h3>
-<p class="prose-p">（部署后补测）</p>
+<div class="tbl compact"><table><thead><tr><th>路径</th><th>状态</th></tr></thead><tbody><tr><td>/</td><td>200</td></tr><tr><td>/report.md</td><td>200</td></tr><tr><td>/app.js</td><td>200</td></tr><tr><td>/styles.css</td><td>200</td></tr><tr><td>/build.mjs</td><td>200</td></tr><tr><td>/lib/core.js</td><td>200</td></tr><tr><td>/data/seed.js</td><td>200</td></tr><tr><td>/data/content.mjs</td><td>200</td></tr><tr><td>/data/github-snapshot.json</td><td>200</td></tr><tr><td>/data/repos-ranked.json</td><td>200</td></tr><tr><td>/trials/VERIFY.md</td><td>200</td></tr><tr><td>/iterations/ROUND_LOG.md</td><td>200</td></tr><tr><td>/.nojekyll</td><td>200</td></tr></tbody></table></div>
 <h3 class="h3">部署说明</h3>
-<ul class="lst"><li>仓库：https://github.com/wulinjun007/chat-21-unmet-needs-wall</li><li>分支：main 与 gh-pages 同内容；GitHub Pages 只从 gh-pages 根目录托管，根目录有 .nojekyll</li><li>首次部署提交：2d4a05a（main 与 gh-pages 同一提交）；9af2c43 首版验证；本次改版提交见 gh-pages</li><li>对话里的百分比、品牌点名、93 个来源都没有独立核验；关键词词典、跨品牌阈值、机会打分默认值均为建议值</li></ul>
+<ul class="lst"><li>仓库：https://github.com/wulinjun007/chat-21-unmet-needs-wall</li><li>分支：main 与 gh-pages 同内容；GitHub Pages 只从 gh-pages 根目录托管，根目录有 .nojekyll</li><li>首次部署提交：2d4a05a（main 与 gh-pages 同一提交）；9af2c43 / 9290633 首版验证；本次改版 a487a82（main 与 gh-pages 同一提交），随后一次提交只更新本验证页</li><li>对话里的百分比、品牌点名、93 个来源都没有独立核验；关键词词典、跨品牌阈值、机会打分默认值均为建议值</li></ul>
   </div>
 </section>
 </main>

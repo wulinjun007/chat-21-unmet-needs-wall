@@ -9,7 +9,7 @@
 - [x] 逐屏截图修掉 10 个视觉/交互问题，记入 `iterations/ROUND_LOG.md` 第 6–15 轮
 - [x] 删除旧生成器 `_content.py` / `_template.html` / `_tool.html`、`assets/img-data.js`、`media/`
 - [x] 测试：core 22/22，UI 50/50（本地），axe WCAG A/AA 0 违规，390px 溢出 0
-- [ ] 推送 main、gh-pages 并验证线上
+- [x] 推送 main、gh-pages（a487a82）并验证线上：UI 50/50、HEAD 全部 200
 
 ## 首版（2026-12-17，保留存档）
 - [x] 读对话 21、复算数字；20 个仓库核验与评分
