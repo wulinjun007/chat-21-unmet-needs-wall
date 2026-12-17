@@ -1,0 +1,116 @@
+{
+ "pass": 22,
+ "total": 22,
+ "res": [
+  {
+   "name": "seed：6 类、22 张卡、4 个机会点",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "每张卡的类别都存在",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "机会点关联的卡都存在",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "classify：多标签（菜单 + 售后）",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "classify：无关文字归不了类",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "D5（隐藏 ID 锁）不再被误归「操作复杂」",
+   "ok": true,
+   "info": "dur,after"
+  },
+  {
+   "name": "brands：红米 / Redmi 合并到小米",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "brands：CarPlay 不算品牌",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "D1 点名品牌去重后 6 家",
+   "ok": true,
+   "info": "华为,小米,苹果,漫步者,松下,绿联"
+  },
+  {
+   "name": "tag：跳过空行并编号",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "对话原句：耐用性跨 7 个品牌、功能缺失 4、兼容 4、售后 4",
+   "ok": true,
+   "info": "func4 dur7 compat4 ops0 price0 after4"
+  },
+  {
+   "name": "对话原句：价格类 0 个品牌（无法判断跨品牌）",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "sampleSize：p=0.6 ±5% 95% → 369",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "sampleSize：p=0.35 → 350",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "sampleSize：总体 1000 修正后 278（p=0.5）",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "wilson(60/100)：50.2–69.06",
+   "ok": true,
+   "info": "50.2–69.06"
+  },
+  {
+   "name": "judge：240/369 对 60% → 支持",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "judge：60/100 对 60% → 样本不够",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "judge：100/369 对 35% → 不支持",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "scoreOpp：全 5 分 = 100",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "audit：CLS 条目列出没命中的卡",
+   "ok": true,
+   "info": "用本站关键词词典复核对话自己的分类：22 条里有 3 条没命中对话给的类别（F4、D2、O3）"
+  },
+  {
+   "name": "audit：三个百分比都给出最少样本量",
+   "ok": true,
+   "info": ""
+  }
+ ]
+}
