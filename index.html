@@ -134,7 +134,35 @@ bash trials/t2_doccano.sh</code></pre>
 <div class=tw><table><tr><td>3</td><td>便利贴在网格里被同一行拉成一样高，短卡片下半截空着，像模板卡片而不是便利贴</td><td>看 1360px 截图 02-wall</td><td>网格 align-items:start，卡片高度随内容</td><td>UI 测试「便利贴高度随内容」通过</td></tr></table></div>
 <div class=tw><table><tr><td>4</td><td>「跨品牌 4」徽标在行尾被拆成两行</td><td>同一张截图里 F3 卡</td><td>徽标 nowrap + inline-block</td><td>截图复查</td></tr></table></div>
 <div class=tw><table><tr><td>5</td><td>手机上 22 张卡单列排下去，要滑十几屏才到「贴自己的卡」和其他标签</td><td>看 390px 截图 06-mobile-wall</td><td>窄屏先显示 6 张，加「展开其余 N 张」按钮；筛选后少于 8 张不折叠</td><td>UI 测试「手机上先显示 6 张 + 展开按钮」「点展开后 22 张全出来」通过</td></tr></table></div></section>
-<section id="verify" class="sec"><header class="sh"><span class="sn">10</span><h2>验证</h2></header><p>（待上线后填写）</p></section></main>
+<section id="verify" class="sec"><header class="sh"><span class="sn">10</span><h2>验证</h2></header><p>验证时间：2026-12-17 17:31（上海时间）</p>
+<h3>自动化测试</h3>
+<div class=tw><table><tr><td>测试</td><td>结果</td></tr></table></div>
+<div class=tw><table><tr><td>核心计算 <code>node tests/core.test.js</code></td><td>22/22 通过</td></tr></table></div>
+<div class=tw><table><tr><td>界面 <code>node tests/ui.mjs</code>（本地 127.0.0.1）</td><td>36/36 通过</td></tr></table></div>
+<div class=tw><table><tr><td>界面 <code>node tests/ui.mjs</code>（线上 GitHub Pages）</td><td>36/36 通过</td></tr></table></div>
+<p>界面测试覆盖：两张 AI 图加载、10 个章节、仓库表 20 行、需求墙 22 张卡、类别 / 跨品牌筛选（耐用性 5 张、跨品牌 F3/D1/C1）、便利贴高度随内容、词典未命中提示、贴自己的卡（自动归类、手机号拦截、刷新保留、撕掉）、需求墙 CSV、载入对话原句（耐用性跨 7 个品牌、价格类 0）、自填评论归类、评论 CSV、样本量 369 / 637、Wilson 判定（支持 / 不支持 / 命中数超限报错）、机会打分排序与保留、对话自检 8 条、标签键盘切换、axe WCAG A/AA 0 违规、390px 无横向溢出、手机先显示 6 张 + 展开、无脚本报错。</p>
+<h3>Top 3 试跑</h3>
+<div class=tw><table><tr><td>仓库</td><td>结果</td><td>证据</td></tr></table></div>
+<div class=tw><table><tr><td>simonw/datasette</td><td>实测通过</td><td>trials/t1_result.json：0.65.7，22 行；分面 功能缺失 5、耐用性 5、其余各 3；品类 耳机 5、车机 5、全品类 5、智能家居 4、闲鱼二手 2、小家电 1</td></tr></table></div>
+<div class=tw><table><tr><td>doccano/doccano</td><td>实测通过（只到服务启动）</td><td>trials/t2_result.json：1.8.6，首页 200，未登录 /v1/projects 403；标注流程未实测</td></tr></table></div>
+<div class=tw><table><tr><td>simonw/sqlite-utils</td><td>实测通过</td><td>trials/t1_result.json：4.4，FTS 搜「Matter」命中 C1，搜「菜单」0 条；配 jieba（trials/t4_result.json）后命中 F4、O2</td></tr></table></div>
+<h3>线上 HEAD 检查</h3>
+<div class=tw><table><tr><td>路径</td><td>状态</td></tr></table></div>
+<div class=tw><table><tr><td>/</td><td>200</td></tr></table></div>
+<div class=tw><table><tr><td>report.md</td><td>200</td></tr></table></div>
+<div class=tw><table><tr><td>app.js</td><td>200</td></tr></table></div>
+<div class=tw><table><tr><td>lib/core.js</td><td>200</td></tr></table></div>
+<div class=tw><table><tr><td>data/seed.js</td><td>200</td></tr></table></div>
+<div class=tw><table><tr><td>assets/img-data.js</td><td>200</td></tr></table></div>
+<div class=tw><table><tr><td>media/branches.svg</td><td>200</td></tr></table></div>
+<div class=tw><table><tr><td>media/repos/01.svg</td><td>200</td></tr></table></div>
+<div class=tw><table><tr><td>.nojekyll</td><td>200</td></tr></table></div>
+<h3>部署说明</h3>
+<ul>
+<li>GitHub Pages 只从 gh-pages 分支托管，没有使用 Actions；根目录有 .nojekyll。</li>
+<li>首次部署提交：2d4a05a（main 与 gh-pages 同一提交）。本页是第二次推送，加入了本验证结果。</li>
+<li>对话里的百分比、品牌点名、93 个来源都没有独立核验；关键词词典、跨品牌阈值、机会打分默认值均为建议值。</li>
+</ul></section></main>
 <footer>对话 21 · 消费者未满足需求墙 · 代码 MIT · <a href="report.md">report.md</a> · <a href="https://github.com/wulinjun007/chat-21-unmet-needs-wall">GitHub</a></footer>
 <script src="assets/img-data.js"></script><script>document.querySelectorAll('img[data-img]').forEach(function(i){var s=(window.IMG||{})[i.dataset.img];if(s)i.src=s;});</script>
 <script src="data/seed.js"></script><script src="lib/core.js"></script><script src="app.js"></script>
